@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wifishare.controller.MainController">
+   <children>
+      <BorderPane prefHeight="700.0" prefWidth="1000.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <VBox BorderPane.alignment="CENTER">
+               <children>
+                  <Label text="WiFi 二维码分享工具" textFill="#2196F3">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator />
+               </children>
+            </VBox>
+         </top>
+         <center>
+            <GridPane hgap="20.0" vgap="15.0" BorderPane.alignment="CENTER">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="220.0" prefWidth="240.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="320.0" prefWidth="360.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="220.0" prefWidth="280.0" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="10.0" GridPane.columnIndex="0" GridPane.hgrow="ALWAYS">
+                     <children>
+                        <Label text="WiFi 配置" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 14;">
+                           <padding>
+                              <Insets bottom="5.0" />
+                           </padding>
+                        </Label>
+                        <Label text="WiFi 名称 (SSID):" />
+                        <TextField fx:id="ssidField" promptText="请输入 WiFi 名称">
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label text="密码:" />
+                        <TextField fx:id="passwordField" promptText="请输入 WiFi 密码">
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </TextField>
+                        <Label text="加密方式:" />
+                        <ComboBox fx:id="encryptionComboBox" maxWidth="1.7976931348623157E308">
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Label text="有效期:" />
+                        <ComboBox fx:id="validityComboBox" maxWidth="1.7976931348623157E308">
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </ComboBox>
+                        <Label text="二维码大小:" />
+                        <Slider fx:id="sizeSlider" blockIncrement="50.0" majorTickUnit="100.0" max="500.0" min="150.0" minorTickCount="4" showTickLabels="true" showTickMarks="true" value="300.0">
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                        </Slider>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Button fx:id="generateBtn" maxWidth="1.7976931348623157E308" onAction="#generateQRCode" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="primary-btn" text="生成二维码" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="saveBtn" maxWidth="1.7976931348623157E308" onAction="#saveToHistory" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="secondary-btn" text="保存记录" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets left="15.0" right="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS">
+                     <children>
+                        <Label text="二维码预览" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 14;">
+                           <padding>
+                              <Insets bottom="5.0" />
+                           </padding>
+                        </Label>
+                        <AnchorPane fx:id="qrContainer" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="360.0" style="-fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 2px; -fx-border-radius: 5;" VBox.vgrow="ALWAYS">
+                           <children>
+                              <ImageView fx:id="qrImageView" fitHeight="320.0" fitWidth="320.0" layoutX="20.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" />
+                           </children>
+                        </AnchorPane>
+                        <Label fx:id="expiryLabel" text="" textFill="#F44336">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Button fx:id="saveImageBtn" maxWidth="1.7976931348623157E308" onAction="#saveAsImage" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="success-btn" text="保存图片" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="copyBtn" maxWidth="1.7976931348623157E308" onAction="#copyToClipboard" style="-fx-background-color: #00BCD4; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="info-btn" text="复制到剪贴板" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="qrContentLabel" maxWidth="1.7976931348623157E308" text="" textOverrun="WORD_ELLIPSIS" wrapText="true">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="10.0" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS">
+                     <children>
+                        <Label text="历史记录" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 14;">
+                           <padding>
+                              <Insets bottom="5.0" />
+                           </padding>
+                        </Label>
+                        <ListView fx:id="historyListView" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </ListView>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Button fx:id="loadHistoryBtn" maxWidth="1.7976931348623157E308" onAction="#loadSelectedHistory" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="primary-btn" text="加载选中" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="deleteHistoryBtn" maxWidth="1.7976931348623157E308" onAction="#deleteSelectedHistory" style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="danger-btn" text="删除选中" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <Button fx:id="refreshBtn" maxWidth="1.7976931348623157E308" onAction="#refreshHistory" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="secondary-btn" text="刷新历史记录" />
+                        <Label text="二维码验证" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 14;">
+                           <padding>
+                              <Insets top="10.0" bottom="5.0" />
+                           </padding>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Button fx:id="validateBtn" maxWidth="1.7976931348623157E308" onAction="#validateQRCode" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 10 15; -fx-font-size: 13;" styleClass="info-btn" text="验证二维码" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <TextField fx:id="validateTextField" promptText="粘贴二维码内容或输入以验证" />
+                        <Label fx:id="validateResultLabel" text="" wrapText="true">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="15.0" />
+                     </padding>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" top="15.0" />
+               </padding>
+            </GridPane>
+         </center>
+         <bottom>
+            <VBox BorderPane.alignment="CENTER">
+               <children>
+                  <Separator />
+                  <Label fx:id="statusLabel" text="就绪" textFill="#757575">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+         </bottom>
+      </BorderPane>
+   </children>
+</AnchorPane>
